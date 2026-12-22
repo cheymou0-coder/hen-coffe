@@ -1581,6 +1581,7 @@ export function App() {
   const [expandedReviewId, setExpandedReviewId] = useState<string | null>(null);
 
   const heroRef = useRef<HTMLElement>(null);
+  const lenisRef = useRef<Lenis | null>(null);
   const lockRef = useRef(false);
   const t = UI_COPY[lang];
 
@@ -1613,9 +1614,10 @@ export function App() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // 3. Pasang Lenis untuk smooth scroll
+  // Pasang Lenis untuk smooth scroll & simpan instance-nya agar navigasi bergeser halus
   useEffect(() => {
     const lenis = new Lenis({ duration: 0.95, smoothWheel: true });
+    lenisRef.current = lenis;
     lenis.on("scroll", ScrollTrigger.update);
     const raf = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(raf);
@@ -1623,6 +1625,7 @@ export function App() {
     return () => {
       gsap.ticker.remove(raf);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
 
@@ -1643,6 +1646,41 @@ export function App() {
     });
     return () => mm.revert();
   }, []);
+
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    targetId: string,
+  ) => {
+    e.preventDefault();
+    const lenis = lenisRef.current;
+
+    if (targetId === "#home") {
+      if (lenis) {
+        lenis.scrollTo(0, {
+          duration: 1.15,
+          easing: (x: number) => 1 - Math.pow(1 - x, 3),
+        });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      window.history.replaceState(null, "", targetId);
+      return;
+    }
+
+    const el = document.querySelector<HTMLElement>(targetId);
+    if (!el) return;
+
+    if (lenis) {
+      lenis.scrollTo(el, {
+        offset: -68,
+        duration: 1.15,
+        easing: (x: number) => 1 - Math.pow(1 - x, 3),
+      });
+    } else {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    window.history.replaceState(null, "", targetId);
+  };
 
   const handleModeChange = (next: "day" | "night") => {
     if (next === mode) return;
@@ -1697,6 +1735,7 @@ export function App() {
         <div className="mx-auto flex w-[92%] max-w-7xl items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr]">
           <a
             href="#home"
+            onClick={(e) => handleNavClick(e, "#home")}
             className={`flex w-fit items-center gap-[0.625rem] text-[1.125rem] font-extrabold tracking-[0.18em] transition md:justify-self-start ${
               scrolled ? "text-white" : "text-[#143623]"
             }`}
@@ -1712,33 +1751,44 @@ export function App() {
           </a>
 
           <nav
-            className={`hidden items-center gap-[2rem] text-[0.875rem] font-semibold transition md:flex md:justify-self-center ${
+            className={`hidden items-center gap-[1.25rem] text-[0.875rem] font-semibold transition md:flex md:justify-self-center lg:gap-[2rem] ${
               scrolled ? "text-white/90" : "text-[#143623]"
             }`}
           >
             <a
               href="#home"
+              onClick={(e) => handleNavClick(e, "#home")}
               className={`transition ${scrolled ? "hover:text-white" : "hover:text-[#3A7D39]"}`}
             >
               {t.nav.home}
             </a>
             <a
               href="#reviews"
+              onClick={(e) => handleNavClick(e, "#reviews")}
               className={`transition ${scrolled ? "hover:text-white" : "hover:text-[#3A7D39]"}`}
             >
               {t.nav.reviews}
             </a>
             <a
               href="#highlights"
+              onClick={(e) => handleNavClick(e, "#highlights")}
               className={`transition ${scrolled ? "hover:text-white" : "hover:text-[#3A7D39]"}`}
             >
               {t.nav.highlights}
             </a>
             <a
               href="#menu"
+              onClick={(e) => handleNavClick(e, "#menu")}
               className={`transition ${scrolled ? "hover:text-white" : "hover:text-[#3A7D39]"}`}
             >
               {t.nav.menu}
+            </a>
+            <a
+              href="#location"
+              onClick={(e) => handleNavClick(e, "#location")}
+              className={`transition ${scrolled ? "hover:text-white" : "hover:text-[#3A7D39]"}`}
+            >
+              {t.nav.location}
             </a>
           </nav>
 
@@ -1761,9 +1811,11 @@ export function App() {
                 EN
               </button>
             </div>
+            {/* Di desktop disembunyikan karena Lokasi sudah pindah ke navbar tengah */}
             <a
               href="#location"
-              className={`hidden rounded-md bg-white px-[1rem] py-[0.375rem] text-[0.75rem] font-bold text-[#163826] transition hover:bg-[#EBF0E6] sm:inline-flex ${
+              onClick={(e) => handleNavClick(e, "#location")}
+              className={`hidden rounded-md bg-white px-[1rem] py-[0.375rem] text-[0.75rem] font-bold text-[#163826] transition hover:bg-[#EBF0E6] sm:inline-flex md:hidden ${
                 scrolled ? "" : "border border-[#163826]/15"
               }`}
             >
@@ -1771,6 +1823,7 @@ export function App() {
             </a>
             <a
               href="#menu"
+              onClick={(e) => handleNavClick(e, "#menu")}
               className="inline-flex rounded-md bg-[#163826] px-[1rem] py-[0.375rem] text-[0.75rem] font-bold text-white transition hover:bg-[#235238]"
             >
               {t.nav.ctaMenu}
@@ -1928,6 +1981,7 @@ export function App() {
           </p>
           <a
             href="#menu"
+            onClick={(e) => handleNavClick(e, "#menu")}
             className="mt-[0.75rem] inline-flex items-center gap-[0.5rem] rounded-md bg-[#163826] px-[1rem] py-[0.5rem] text-[0.6875rem] font-extrabold tracking-[0.12em] text-white transition hover:bg-[#235238]"
           >
             {t.hero.ctaMenu} <ArrowRight className="h-3.5 w-3.5" />
@@ -1958,6 +2012,7 @@ export function App() {
             </div>
             <a
               href="#menu"
+              onClick={(e) => handleNavClick(e, "#menu")}
               className="inline-flex shrink-0 items-center gap-[0.375rem] rounded-md bg-[#163826] px-[0.875rem] py-[0.5rem] text-[0.6875rem] font-extrabold tracking-[0.1em] text-white"
             >
               {t.hero.ctaMenu} <ArrowRight className="h-3.5 w-3.5" />
