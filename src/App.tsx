@@ -15,7 +15,6 @@ import {
   Croissant,
   CupSoda,
   ExternalLink,
-  Laptop,
   MapPin,
   Moon,
   Navigation,
@@ -51,10 +50,8 @@ interface MenuItem {
 }
 
 interface HighlightPillar {
-  id: "matcha-coffee" | "wfc-play" | "two-branches";
-  number: string;
+  id: "smoking-area" | "vvip-billiard" | "playing-area";
   title: LocalizedText;
-  subtitle: LocalizedText;
   morningAtmosphere: LocalizedText;
   eveningAtmosphere: LocalizedText;
   amenities: Record<Lang, string[]>;
@@ -438,102 +435,113 @@ const GOOGLE_REVIEWS: GoogleReview[] = [
   },
 ];
 
+const HIGHLIGHT_IMAGE_URLS = {
+  smoking:
+    "https://images.unsplash.com/photo-1789729419172-e329881a8a34?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  billiard:
+    "https://images.unsplash.com/photo-1676333047876-0c5ee0716681?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  playing:
+    "https://images.unsplash.com/photo-1656850713613-e4b663338bff?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+} as const;
+
 const HIGHLIGHT_PILLARS: HighlightPillar[] = [
   {
-    id: "matcha-coffee",
-    number: "01",
+    id: "smoking-area",
     title: {
-      id: "Matcha, 100% Arabica & Patisserie",
-      en: "Matcha, 100% Arabica & Patisserie",
-    },
-    subtitle: {
-      id: "Dari Matcha Creamy Sampai Manual Brew",
-      en: "From Creamy Matcha to Manual Brews",
+      id: "Smoking Area",
+      en: "Smoking Area",
     },
     morningAtmosphere: {
-      id: "Mulai pagi hari dengan Sanger Panas, Ice Matcha Latte, atau croissant hangat.",
-      en: "Start your morning with Hot Sanger, Ice Matcha Latte, or a warm croissant.",
+      id: "Area merokok terpisah yang nyaman di pagi hingga siang, menjaga ruangan utama tetap bebas asap untuk WFC dan bersantai.",
+      en: "A separate designated smoking room from morning to afternoon, keeping the main room smoke-free for WFC and relaxing.",
     },
     eveningAtmosphere: {
-      id: "Lengkapi sore dan malam dengan manual brew pilihan, dimsum, dan rice bowl.",
-      en: "Pair your evening with single-origin manual brew, dim sum, and rice bowls.",
+      id: "Ruang terpisah untuk menikmati kopi dan mengobrol santai dari sore hingga malam hari.",
+      en: "A separate room for enjoying coffee and unwinding with friends into the evening.",
     },
     amenities: {
-      id: ["Kopi 100% Arabica", "Matcha & Flourite", "Patisserie & Makanan"],
-      en: ["100% Arabica Coffee", "Matcha & Flourite", "Patisserie & Food"],
+      id: ["Ruang Terpisah", "Area Khusus", "Nyaman Santai"],
+      en: ["Separate Room", "Designated Area", "Relaxed Spot"],
     },
     morningSources: [
-      ...localSuasanaPaths("menu-pagi"),
-      STOCK.matchaAlt,
-      STOCK.croissant,
-      STOCK.icedMatcha,
+      HIGHLIGHT_IMAGE_URLS.smoking,
+      ...localSuasanaPaths("smoking"),
+      ...localSuasanaPaths("smoking-pagi"),
+      STOCK.cafeExteriorDay,
+      STOCK.cafeInteriorDay,
     ],
     eveningSources: [
-      ...localSuasanaPaths("menu-malam"),
-      STOCK.pourOver,
-      STOCK.riceBowl,
+      HIGHLIGHT_IMAGE_URLS.smoking,
+      ...localSuasanaPaths("smoking"),
+      ...localSuasanaPaths("smoking-malam"),
+      STOCK.cafeNightVibe,
+      STOCK.cafeInteriorWarm,
     ],
   },
   {
-    id: "wfc-play",
-    number: "02",
+    id: "vvip-billiard",
     title: {
-      id: "Cozy untuk WFC & Play Space",
-      en: "Cozy for WFC & Play Space",
-    },
-    subtitle: {
-      id: "Kerja Nyaman, Smoking Room & Games",
-      en: "Laptop-Friendly, Smoking Room & Games",
+      id: "VVIP Billiard",
+      en: "VVIP Billiard",
     },
     morningAtmosphere: {
-      id: "Kondusif di pagi hingga siang hari untuk kerja santai dan diskusi ringan.",
-      en: "Calm morning-to-afternoon ambiance for focused work or casual chats.",
+      id: "Area billiard khusus untuk mengisi waktu luang di siang hari dengan suasana yang lebih tenang.",
+      en: "A dedicated billiard area to enjoy daytime sessions in a calmer setting.",
     },
     eveningAtmosphere: {
-      id: "Asyik buat melepas penat sambil main biliard atau domino bersama teman.",
-      en: "Great for unwinding over billiards or dominoes with friends.",
+      id: "Pilihan pas untuk melepas penat di sore hingga malam sambil bermain billiard bersama teman.",
+      en: "An ideal spot to unwind in the evening with friends over a game of billiard.",
     },
     amenities: {
-      id: ["Nyaman untuk WFC", "Smoking Room", "Biliard & Domino"],
-      en: ["WFC-Friendly", "Smoking Room", "Billiards & Dominoes"],
+      id: ["Ruang VVIP", "Billiard", "Ditemani Kopi"],
+      en: ["VVIP Space", "Billiards", "Coffee Friendly"],
     },
     morningSources: [
-      ...localSuasanaPaths("wfc-pagi"),
+      HIGHLIGHT_IMAGE_URLS.billiard,
+      ...localSuasanaPaths("billiard"),
+      ...localSuasanaPaths("billiard-pagi"),
+      STOCK.cafeInteriorWarm,
       STOCK.cafeInteriorDay,
-      STOCK.beansCup,
     ],
     eveningSources: [
-      ...localSuasanaPaths("wfc-malam"),
+      HIGHLIGHT_IMAGE_URLS.billiard,
+      ...localSuasanaPaths("billiard"),
+      ...localSuasanaPaths("billiard-malam"),
+      STOCK.cafeNightVibe,
+      STOCK.cafeInteriorWarm,
+    ],
+  },
+  {
+    id: "playing-area",
+    title: {
+      id: "Playing Area",
+      en: "Playing Area",
+    },
+    morningAtmosphere: {
+      id: "Sudut bermain santai yang cocok untuk istirahat sejenak di sela aktivitas pagi atau kerja.",
+      en: "A casual play corner ideal for a light break between morning work or activities.",
+    },
+    eveningAtmosphere: {
+      id: "Seru untuk berkumpul malam hari sambil bermain catur, domino, dan permainan santai lainnya bersama teman.",
+      en: "A fun evening hangout spot for chess, dominoes, and casual tabletop games with friends.",
+    },
+    amenities: {
+      id: ["Catur", "Domino", "Nongkrong Bareng"],
+      en: ["Chess", "Dominoes", "Group Hangout"],
+    },
+    morningSources: [
+      HIGHLIGHT_IMAGE_URLS.playing,
+      ...localSuasanaPaths("playing"),
+      ...localSuasanaPaths("playing-pagi"),
+      STOCK.cafeInteriorDay,
+      STOCK.cafeExteriorDay,
+    ],
+    eveningSources: [
+      HIGHLIGHT_IMAGE_URLS.playing,
+      ...localSuasanaPaths("playing"),
+      ...localSuasanaPaths("playing-malam"),
       STOCK.cafeInteriorWarm,
       STOCK.cafeNightVibe,
-    ],
-  },
-  {
-    id: "two-branches",
-    number: "03",
-    title: { id: "2 Cabang di Medan", en: "2 Branches in Medan" },
-    subtitle: { id: "Jl. Karya & Jl. Pancing", en: "Jl. Karya & Jl. Pancing" },
-    morningAtmosphere: {
-      id: "Cabang Jl. Karya buka mulai pukul 08.00 untuk menemani aktivitas pagi.",
-      en: "Jl. Karya opens from 08:00 to accompany your morning routine.",
-    },
-    eveningAtmosphere: {
-      id: "Cabang Jl. Karya buka hingga 22.00 (dan 00.00 setiap hari Sabtu).",
-      en: "Jl. Karya stays open until 22:00 (midnight on Saturdays).",
-    },
-    amenities: {
-      id: ["Jl. Karya No. 190", "Mutiara Residence R62", "Dine-in & Delivery"],
-      en: ["Jl. Karya No. 190", "Mutiara Residence R62", "Dine-in & Delivery"],
-    },
-    morningSources: [
-      ...localSuasanaPaths("cabang-pagi"),
-      STOCK.cafeExteriorDay,
-      STOCK.latteArt,
-    ],
-    eveningSources: [
-      ...localSuasanaPaths("cabang-malam"),
-      STOCK.cafeNightVibe,
-      STOCK.coffeePour,
     ],
   },
 ];
@@ -1339,9 +1347,69 @@ function HighlightIcon({
   id: HighlightPillar["id"];
   className?: string;
 }) {
-  if (id === "matcha-coffee") return <Coffee className={className} />;
-  if (id === "wfc-play") return <Laptop className={className} />;
-  return <MapPin className={className} />;
+  if (id === "smoking-area") {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        className={className}
+      >
+        <path d="M2 16h15v3H2z" />
+        <path d="M19.5 16v3" />
+        <path d="M22 16v3" />
+        <path d="M18 12c0-2 2-2 2-4" />
+        <path d="M21 12c0-2-1.5-2.5-1.5-4.5" />
+      </svg>
+    );
+  }
+  if (id === "vvip-billiard") {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        className={className}
+      >
+        <path d="M12 3 3.5 19a1.5 1.5 0 0 0 1.3 2h14.4a1.5 1.5 0 0 0 1.3-2Z" />
+        <circle cx="12" cy="10" r="1.2" fill="currentColor" stroke="none" />
+        <circle cx="10.2" cy="13.5" r="1.2" fill="currentColor" stroke="none" />
+        <circle cx="13.8" cy="13.5" r="1.2" fill="currentColor" stroke="none" />
+        <circle cx="8.5" cy="17" r="1.2" fill="currentColor" stroke="none" />
+        <circle cx="12" cy="17" r="1.2" fill="currentColor" stroke="none" />
+        <circle cx="15.5" cy="17" r="1.2" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <circle cx="12" cy="5.5" r="2" />
+      <path d="M9.5 10h5l-1 5.5h-3Z" />
+      <path d="M8 19.5h8" />
+      <path d="M12 7.5V10" />
+      <circle cx="6.2" cy="11.5" r="1.4" />
+      <path d="M4.5 19.5h3.5l-.8-5h-2Z" />
+      <circle cx="17.8" cy="11.5" r="1.4" />
+      <path d="M16 19.5h3.5l-.7-5h-2Z" />
+    </svg>
+  );
 }
 
 function HighlightImage({
@@ -1386,7 +1454,7 @@ function HighlightImage({
           <HighlightIcon id={pillar.id} className="h-6 w-6" />
         </span>
         <p className="mt-[0.75rem] font-serif text-[1rem] font-semibold leading-snug">
-          {pillar.subtitle[lang]}
+          {pillar.title[lang]}
         </p>
       </div>
     );
@@ -1824,7 +1892,7 @@ export function App() {
             <a
               href="#menu"
               onClick={(e) => handleNavClick(e, "#menu")}
-              className="inline-flex rounded-md bg-[#163826] px-[1rem] py-[0.375rem] text-[0.75rem] font-bold text-white transition hover:bg-[#235238]"
+              className="inline-flex items-center justify-center whitespace-nowrap rounded-lg border border-[#143623]/20 bg-[#C4FF00] px-[1.25rem] py-[0.5625rem] text-[0.875rem] font-extrabold text-[#143623] shadow-sm transition hover:bg-[#D2FF33]"
             >
               {t.nav.ctaMenu}
             </a>
@@ -2185,10 +2253,7 @@ export function App() {
                   <HighlightImage pillar={pillar} mode={mode} lang={lang} />
                 </div>
                 <div className="flex flex-1 flex-col p-[1.5rem]">
-                  <span className="text-[0.75rem] font-semibold tracking-widest opacity-60">
-                    {pillar.number} · {pillar.subtitle[lang]}
-                  </span>
-                  <h3 className="mt-[0.5rem] font-serif text-[1.25rem]">
+                  <h3 className="font-serif text-[1.25rem]">
                     {pillar.title[lang]}
                   </h3>
                   <p className="mt-[0.5rem] text-[0.875rem] leading-relaxed opacity-80">
